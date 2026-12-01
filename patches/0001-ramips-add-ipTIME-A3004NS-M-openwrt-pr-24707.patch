@@ -281,11 +281,12 @@ diff --git a/target/linux/ramips/image/mt7621.mk b/target/linux/ramips/image/mt7
 index 1b6360b..96ccf2d 100644
 --- a/target/linux/ramips/image/mt7621.mk
 +++ b/target/linux/ramips/image/mt7621.mk
-@@ -1858,6 +1858,15 @@ define Device/iptime_a3004ns-dual
+@@ -1858,6 +1858,16 @@ define Device/iptime_a3004ns-dual
  endef
  TARGET_DEVICES += iptime_a3004ns-dual
  
 +define Device/iptime_a3004ns-m
++  $(Device/dsa-migration)
 +  IMAGE_SIZE := 16128k
 +  UIMAGE_NAME := a3004nm
 +  DEVICE_VENDOR := ipTIME

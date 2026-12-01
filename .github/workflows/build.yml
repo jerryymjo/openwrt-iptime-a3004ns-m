@@ -73,6 +73,7 @@ jobs:
         run: |
           rel="$TAG-a3004ns-m"
           gh release view "$rel" >/dev/null 2>&1 && { echo "release $rel exists, skipping"; exit 0; }
+          sed "s/@VER@/${TAG#v}/g" .github/release-notes.md > "$RUNNER_TEMP/notes.md"
           gh release create "$rel" out/"$TAG"/* \
             --title "OpenWrt ${TAG#v} for ipTIME A3004NS-M" \
-            --notes "Automated build of OpenWrt ${TAG#v} + openwrt/openwrt#24707 (ipTIME A3004NS-M support, mt7615 DBDC override). Default OpenWrt settings (192.168.1.1, no password, Wi-Fi off). See README for installation and recovery. Use at your own risk."
+            --notes-file "$RUNNER_TEMP/notes.md"
